@@ -1,19 +1,22 @@
-import Header from './components/layout/Header/Header'
+
+import { Routes, Route } from 'react-router-dom'
 import MainLayout from './components/layout/MainLayout/MainLayout'
+import Dashboard from './pages/Dashboard/Dashboard.jsx'
+import Jobs from './pages/Jobs/Jobs'
+import SavedJobs from './pages/SavedJobs/SavedJobs'
+import Applications from './pages/Applications/Applications'
 import './App.css'
 
 function App() {
   return (
-    <>
-      <Header />
-
-      <MainLayout>
-        <section className="dashboard-intro">
-          <h1>Find your next opportunity</h1>
-          <p>Discover jobs that match your skills and goals.</p>
-        </section>
-      </MainLayout>
-    </>
+    <Routes>
+      <Route element={<MainLayout />}>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/jobs" element={<Jobs />} />
+        <Route path="/saved-jobs" element={<SavedJobs />} />
+        <Route path="/applications" element={<Applications />} />
+      </Route>
+    </Routes>
   )
 }
 

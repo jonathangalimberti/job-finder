@@ -1,24 +1,47 @@
+
+import { NavLink } from 'react-router-dom'
 import './Sidebar.css'
 
 function Sidebar() {
   return (
     <aside className="sidebar">
       <nav className="sidebar__navigation">
-        <a href="/" className="sidebar__link sidebar__link--active">
+        <NavLink
+          to="/"
+          end
+          className={({ isActive }) =>
+            `sidebar__link${isActive ? ' sidebar__link--active' : ''}`
+          }
+        >
           Dashboard
-        </a>
+        </NavLink>
 
-        <a href="/jobs" className="sidebar__link">
+        <NavLink
+          to="/jobs"
+          className={({ isActive }) =>
+            `sidebar__link${isActive ? ' sidebar__link--active' : ''}`
+          }
+        >
           Find jobs
-        </a>
+        </NavLink>
 
-        <a href="/saved-jobs" className="sidebar__link">
+        <NavLink
+          to="/saved-jobs"
+          className={({ isActive }) =>
+            `sidebar__link${isActive ? ' sidebar__link--active' : ''}`
+          }
+        >
           Saved jobs
-        </a>
+        </NavLink>
 
-        <a href="/applications" className="sidebar__link">
+        <NavLink
+          to="/applications"
+          className={({ isActive }) =>
+            `sidebar__link${isActive ? ' sidebar__link--active' : ''}`
+          }
+        >
           Applications
-        </a>
+        </NavLink>
       </nav>
     </aside>
   )
