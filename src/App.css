@@ -1,0 +1,7 @@
+.dashboard-intro h1 {
+  margin-bottom: var(--spacing-sm);
+}
+
+.dashboard-intro p {
+  color: var(--color-text-secondary);
+}
