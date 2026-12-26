@@ -1,6 +1,5 @@
-
-import { NavLink } from 'react-router-dom'
-import './Sidebar.css'
+import { NavLink } from "react-router-dom";
+import "./Sidebar.css";
 
 function Sidebar() {
   return (
@@ -10,7 +9,7 @@ function Sidebar() {
           to="/"
           end
           className={({ isActive }) =>
-            `sidebar__link${isActive ? ' sidebar__link--active' : ''}`
+            `sidebar__link${isActive ? " sidebar__link--active" : ""}`
           }
         >
           Dashboard
@@ -19,7 +18,7 @@ function Sidebar() {
         <NavLink
           to="/jobs"
           className={({ isActive }) =>
-            `sidebar__link${isActive ? ' sidebar__link--active' : ''}`
+            `sidebar__link${isActive ? " sidebar__link--active" : ""}`
           }
         >
           Find jobs
@@ -28,7 +27,7 @@ function Sidebar() {
         <NavLink
           to="/saved-jobs"
           className={({ isActive }) =>
-            `sidebar__link${isActive ? ' sidebar__link--active' : ''}`
+            `sidebar__link${isActive ? " sidebar__link--active" : ""}`
           }
         >
           Saved jobs
@@ -37,14 +36,14 @@ function Sidebar() {
         <NavLink
           to="/applications"
           className={({ isActive }) =>
-            `sidebar__link${isActive ? ' sidebar__link--active' : ''}`
+            `sidebar__link${isActive ? " sidebar__link--active" : ""}`
           }
         >
           Applications
         </NavLink>
       </nav>
     </aside>
-  )
+  );
 }
 
-export default Sidebar
+export default Sidebar;

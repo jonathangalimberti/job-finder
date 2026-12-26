@@ -1,54 +1,57 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import ApplicationsContext from './ApplicationsContext'
+import { useCallback, useEffect, useMemo, useState, useRef } from "react";
+import ApplicationsContext from "./ApplicationsContext";
 import {
   APPLICATION_STATUSES,
   getApplications,
   saveApplications,
-} from '../services/applicationService'
+} from "../services/applicationService";
 
 function ApplicationsProvider({ children }) {
-  const [applications, setApplications] = useState(getApplications)
+  const [applications, setApplications] = useState(getApplications);
+  const appliedJobIds = useRef(
+    new Set(applications.map((application) => application.jobId)),
+  )
 
   useEffect(() => {
-    saveApplications(applications)
-  }, [applications])
+    saveApplications(applications);
+  }, [applications]);
 
-  const submitApplication = useCallback(
-    (applicationData) => {
-      const alreadyApplied = applications.some(
-        (application) => application.jobId === applicationData.jobId,
-      )
+  const submitApplication = useCallback((applicationData) => {
+    if (
+      !applicationData?.jobId ||
+      appliedJobIds.current.has(applicationData.jobId)
+    ) {
+      return false
+    }
   
-      if (alreadyApplied) return false
+    appliedJobIds.current.add(applicationData.jobId)
   
-      const newApplication = {
-        id: crypto.randomUUID(),
-        ...applicationData,
-        submittedAt: new Date().toISOString(),
-        status: 'pending',
-      }
+    const newApplication = {
+      id: crypto.randomUUID(),
+      ...applicationData,
+      submittedAt: new Date().toISOString(),
+      status: 'pending',
+    }
   
-      setApplications((currentApplications) => [
-        ...currentApplications,
-        newApplication,
-      ])
+    setApplications((currentApplications) => [
+      ...currentApplications,
+      newApplication,
+    ])
   
-      return true
-    },
-    [applications],
-  )
-  
+    return true
+  }, [])
+
   const updateApplicationStatus = useCallback((applicationId, newStatus) => {
-    if (!APPLICATION_STATUSES.includes(newStatus)) return
-  
+    if (!APPLICATION_STATUSES.includes(newStatus)) return;
+
     setApplications((currentApplications) =>
       currentApplications.map((application) =>
         application.id === applicationId
           ? { ...application, status: newStatus }
           : application,
       ),
-    )
-  }, [])
+    );
+  }, []);
 
   const value = useMemo(
     () => ({
@@ -59,13 +62,13 @@ function ApplicationsProvider({ children }) {
         applications.some((application) => application.jobId === jobId),
     }),
     [applications, submitApplication, updateApplicationStatus],
-  )
+  );
 
   return (
     <ApplicationsContext.Provider value={value}>
       {children}
     </ApplicationsContext.Provider>
-  )
+  );
 }
 
-export default ApplicationsProvider
+export default ApplicationsProvider;

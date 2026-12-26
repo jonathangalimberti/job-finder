@@ -1,41 +1,41 @@
-import { useEffect, useMemo, useState } from 'react'
-import SavedJobsContext from './SavedJobsContext'
+import { useEffect, useMemo, useState } from "react";
+import SavedJobsContext from "./SavedJobsContext";
 
-const STORAGE_KEY = 'job-finder-saved-jobs'
+const STORAGE_KEY = "job-finder-saved-jobs";
 
 function getInitialSavedJobs() {
   try {
-    const storedJobs = localStorage.getItem(STORAGE_KEY)
+    const storedJobs = localStorage.getItem(STORAGE_KEY);
 
-    if (!storedJobs) return []
+    if (!storedJobs) return [];
 
-    const parsedJobs = JSON.parse(storedJobs)
+    const parsedJobs = JSON.parse(storedJobs);
 
     return Array.isArray(parsedJobs)
-      ? parsedJobs.filter((id) => typeof id === 'string')
-      : []
+      ? parsedJobs.filter((id) => typeof id === "string")
+      : [];
   } catch {
-    return []
+    return [];
   }
 }
 
 function SavedJobsProvider({ children }) {
-  const [savedJobIds, setSavedJobIds] = useState(getInitialSavedJobs)
+  const [savedJobIds, setSavedJobIds] = useState(getInitialSavedJobs);
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedJobIds))
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedJobIds));
     } catch {
       // Persistence may be unavailable in the browser.
     }
-  }, [savedJobIds])
+  }, [savedJobIds]);
 
   function toggleSavedJob(jobId) {
     setSavedJobIds((currentIds) =>
       currentIds.includes(jobId)
         ? currentIds.filter((id) => id !== jobId)
         : [...currentIds, jobId],
-    )
+    );
   }
 
   const value = useMemo(
@@ -44,13 +44,13 @@ function SavedJobsProvider({ children }) {
       toggleSavedJob,
     }),
     [savedJobIds],
-  )
+  );
 
   return (
     <SavedJobsContext.Provider value={value}>
       {children}
     </SavedJobsContext.Provider>
-  )
+  );
 }
 
-export default SavedJobsProvider
+export default SavedJobsProvider;

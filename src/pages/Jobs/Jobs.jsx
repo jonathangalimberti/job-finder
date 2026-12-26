@@ -1,46 +1,41 @@
-import { useState } from 'react'
-import JobCard from '../../components/jobs/JobCard/JobCard'
-import { getJobs } from '../../services/jobService'
-import "./Jobs.css"
+import { useState } from "react";
+import JobCard from "../../components/jobs/JobCard/JobCard";
+import { getJobs } from "../../services/jobService";
+import "./Jobs.css";
 
 function Jobs() {
-  const jobs = getJobs()
+  const jobs = getJobs();
 
-  const [searchTerm, setSearchTerm] = useState('')
-  const [workMode, setWorkMode] = useState('all')
-  const [experienceLevel, setExperienceLevel] = useState('all')
-  const [onlyWithSalary, setOnlyWithSalary] = useState(false)
+  const [searchTerm, setSearchTerm] = useState("");
+  const [workMode, setWorkMode] = useState("all");
+  const [experienceLevel, setExperienceLevel] = useState("all");
+  const [onlyWithSalary, setOnlyWithSalary] = useState(false);
 
   const filteredJobs = jobs.filter((job) => {
-    const search = searchTerm.toLowerCase()
+    const search = searchTerm.toLowerCase();
 
     const matchesSearch =
       job.title.toLowerCase().includes(search) ||
       job.company.toLowerCase().includes(search) ||
-      job.location.toLowerCase().includes(search)
+      job.location.toLowerCase().includes(search);
 
-    const matchesWorkMode =
-      workMode === 'all' || job.workMode === workMode
+    const matchesWorkMode = workMode === "all" || job.workMode === workMode;
 
     const matchesExperience =
-      experienceLevel === 'all' ||
-      job.experienceLevel === experienceLevel
+      experienceLevel === "all" || job.experienceLevel === experienceLevel;
 
-    const matchesSalary = !onlyWithSalary || job.salary !== null
+    const matchesSalary = !onlyWithSalary || job.salary !== null;
 
     return (
-      matchesSearch &&
-      matchesWorkMode &&
-      matchesExperience &&
-      matchesSalary
-    )
-  })
+      matchesSearch && matchesWorkMode && matchesExperience && matchesSalary
+    );
+  });
 
   function clearFilters() {
-    setSearchTerm('')
-    setWorkMode('all')
-    setExperienceLevel('all')
-    setOnlyWithSalary(false)
+    setSearchTerm("");
+    setWorkMode("all");
+    setExperienceLevel("all");
+    setOnlyWithSalary(false);
   }
 
   return (
@@ -111,7 +106,8 @@ function Jobs() {
 
       <div className="jobs-results">
         <p className="jobs-results__count">
-          {filteredJobs.length} {filteredJobs.length === 1 ? 'job' : 'jobs'} found
+          {filteredJobs.length} {filteredJobs.length === 1 ? "job" : "jobs"}{" "}
+          found
         </p>
 
         {filteredJobs.length > 0 ? (
@@ -131,7 +127,7 @@ function Jobs() {
         )}
       </div>
     </section>
-  )
+  );
 }
 
-export default Jobs
+export default Jobs;

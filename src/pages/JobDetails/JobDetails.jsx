@@ -1,36 +1,38 @@
-import { Link, useParams } from 'react-router-dom'
-import { getJobById } from '../../services/jobService'
-import ApplicationForm from '../../components/applications/ApplicationForm'
-import useApplications from '../../context/useApplications'
-import './JobDetails.css'
+import { Link, useParams } from "react-router-dom";
+import { getJobById } from "../../services/jobService";
+import ApplicationForm from "../../components/applications/ApplicationForm";
+import useApplications from "../../context/useApplications";
+import "./JobDetails.css";
 
 function formatSalary(salary) {
-  if (!salary) return 'Salary not specified'
+  if (!salary) return "Salary not specified";
 
   const formatAmount = (amount) =>
-    new Intl.NumberFormat('es-AR', {
-      style: 'currency',
+    new Intl.NumberFormat("es-AR", {
+      style: "currency",
       currency: salary.currency,
       maximumFractionDigits: 0,
-    }).format(amount)
+    }).format(amount);
 
-  return `${formatAmount(salary.min)} - ${formatAmount(salary.max)}`
+  return `${formatAmount(salary.min)} - ${formatAmount(salary.max)}`;
 }
 
 function JobDetails() {
-  const { jobId } = useParams()
-  const job = getJobById(jobId)
-  const { hasApplied, submitApplication } = useApplications()
-const alreadyApplied = job ? hasApplied(jobId) : false
+  const { jobId } = useParams();
+  const job = getJobById(jobId);
+  const { hasApplied, submitApplication } = useApplications();
+  const alreadyApplied = job ? hasApplied(jobId) : false;
 
   if (!job) {
     return (
       <section className="job-details__not-found">
         <h1>Job not found</h1>
-        <p>The job you're looking for doesn't exist or is no longer available.</p>
+        <p>
+          The job you're looking for doesn't exist or is no longer available.
+        </p>
         <Link to="/jobs">Back to jobs</Link>
       </section>
-    )
+    );
   }
 
   return (
@@ -54,12 +56,24 @@ const alreadyApplied = job ? hasApplied(jobId) : false
         </header>
 
         <div className="job-details__information">
-          <p><strong>Location:</strong> {job.location}</p>
-          <p><strong>Work mode:</strong> {job.workMode}</p>
-          <p><strong>Employment:</strong> {job.employmentType}</p>
-          <p><strong>Experience:</strong> {job.experienceLevel}</p>
-          <p><strong>Salary:</strong> {formatSalary(job.salary)}</p>
-          <p><strong>Published:</strong> {job.publishedAt}</p>
+          <p>
+            <strong>Location:</strong> {job.location}
+          </p>
+          <p>
+            <strong>Work mode:</strong> {job.workMode}
+          </p>
+          <p>
+            <strong>Employment:</strong> {job.employmentType}
+          </p>
+          <p>
+            <strong>Experience:</strong> {job.experienceLevel}
+          </p>
+          <p>
+            <strong>Salary:</strong> {formatSalary(job.salary)}
+          </p>
+          <p>
+            <strong>Published:</strong> {job.publishedAt}
+          </p>
         </div>
 
         <div className="job-details__section">
@@ -88,24 +102,24 @@ const alreadyApplied = job ? hasApplied(jobId) : false
         )}
       </article>
       <div className="job-details__application">
-  {alreadyApplied ? (
-    <div className="job-details__application-success" role="status">
-      <h2>Application submitted</h2>
-      <p>
-        You have already applied for this position.
-        You can track your application status in My Applications.
-      </p>
-      <Link to="/applications">View my applications</Link>
-    </div>
-  ) : (
-    <ApplicationForm
-      jobId={jobId}
-      onSubmitApplication={submitApplication}
-    />
-  )}
-</div>
+        {alreadyApplied ? (
+          <div className="job-details__application-success" role="status">
+            <h2>Application submitted</h2>
+            <p>
+              You have already applied for this position. You can track your
+              application status in My Applications.
+            </p>
+            <Link to="/applications">View my applications</Link>
+          </div>
+        ) : (
+          <ApplicationForm
+            jobId={jobId}
+            onSubmitApplication={submitApplication}
+          />
+        )}
+      </div>
     </section>
-  )
+  );
 }
 
-export default JobDetails
+export default JobDetails;

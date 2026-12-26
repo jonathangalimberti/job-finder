@@ -1,4 +1,3 @@
-
 .applications {
   display: flex;
   flex-direction: column;
@@ -46,7 +45,7 @@
 }
 
 .application-card__status--pending {
-  color: var(--color-warning);
+  color: #8a5a00;
   background: #fff6e5;
 }
 
@@ -56,12 +55,12 @@
 }
 
 .application-card__status--interview {
-  color: var(--color-success);
+  color: #176b46;
   background: #e8f5ee;
 }
 
 .application-card__status--rejected {
-  color: var(--color-danger);
+  color: #a52f2f;
   background: #fceeee;
 }
 

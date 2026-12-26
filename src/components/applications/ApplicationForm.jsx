@@ -1,38 +1,52 @@
-import { useState } from 'react'
-import './ApplicationForm.css'
+import { useState } from "react";
+import "./ApplicationForm.css";
 
 function ApplicationForm({ jobId, onSubmitApplication }) {
   const [formData, setFormData] = useState({
-    applicantName: '',
-    email: '',
-    coverLetter: '',
-  })
-  const [resume, setResume] = useState(null)
-  const [error, setError] = useState('')
+    applicantName: "",
+    email: "",
+    coverLetter: "",
+  });
+  const [resume, setResume] = useState(null);
+  const [error, setError] = useState("");
 
   function handleChange(event) {
-    const { name, value } = event.target
+    const { name, value } = event.target;
 
     setFormData((currentData) => ({
       ...currentData,
       [name]: value,
-    }))
+    }));
   }
 
-  function handleSubmit(event) {
-    event.preventDefault()
-    setError('')
+  
+function handleSubmit(event) {
+  event.preventDefault()
+  setError('')
 
-    const wasSubmitted = onSubmitApplication({
-      jobId,
-      ...formData,
-      resumeName: resume.name,
-    })
-
-    if (!wasSubmitted) {
-      setError('You have already applied for this position.')
-    }
+  if (!resume) {
+    setError('Please attach your resume.')
+    return
   }
+
+  const allowedExtensions = /\.(pdf|doc|docx)$/i
+
+  if (!allowedExtensions.test(resume.name)) {
+    setError('Please attach a PDF, DOC, or DOCX file.')
+    return
+  }
+
+  const wasSubmitted = onSubmitApplication({
+    jobId,
+    ...formData,
+    resumeName: resume.name,
+  })
+
+  if (!wasSubmitted) {
+    setError('You have already applied for this position.')
+  }
+}
+
 
   return (
     <form className="application-form" onSubmit={handleSubmit}>
@@ -99,7 +113,7 @@ function ApplicationForm({ jobId, onSubmitApplication }) {
         Submit application
       </button>
     </form>
-  )
+  );
 }
 
-export default ApplicationForm
+export default ApplicationForm;

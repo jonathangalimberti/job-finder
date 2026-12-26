@@ -1,5 +1,5 @@
-import { createContext } from 'react'
+import { createContext } from "react";
 
-const SavedJobsContext = createContext(null)
+const SavedJobsContext = createContext(null);
 
-export default SavedJobsContext
+export default SavedJobsContext;

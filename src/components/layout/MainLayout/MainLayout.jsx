@@ -1,8 +1,7 @@
-
-import { Outlet } from 'react-router-dom'
-import Header from '../Header/Header'
-import Sidebar from '../Sidebar/Sidebar'
-import './MainLayout.css'
+import { Outlet } from "react-router-dom";
+import Header from "../Header/Header";
+import Sidebar from "../Sidebar/Sidebar";
+import "./MainLayout.css";
 
 function MainLayout() {
   return (
@@ -17,7 +16,7 @@ function MainLayout() {
         </main>
       </div>
     </>
-  )
+  );
 }
 
-export default MainLayout
+export default MainLayout;

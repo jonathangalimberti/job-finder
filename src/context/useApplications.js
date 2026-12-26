@@ -1,14 +1,14 @@
-import { useContext } from 'react'
-import ApplicationsContext from './ApplicationsContext'
+import { useContext } from "react";
+import ApplicationsContext from "./ApplicationsContext";
 
 function useApplications() {
-  const context = useContext(ApplicationsContext)
+  const context = useContext(ApplicationsContext);
 
   if (!context) {
-    throw new Error('useApplications must be used within ApplicationsProvider')
+    throw new Error("useApplications must be used within ApplicationsProvider");
   }
 
-  return context
+  return context;
 }
 
-export default useApplications
+export default useApplications;

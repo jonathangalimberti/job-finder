@@ -1,5 +1,5 @@
-import { createContext } from 'react'
+import { createContext } from "react";
 
-const ApplicationsContext = createContext(null)
+const ApplicationsContext = createContext(null);
 
-export default ApplicationsContext
+export default ApplicationsContext;

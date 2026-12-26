@@ -129,7 +129,7 @@ function Dashboard() {
                   </h3>
                   <p>{job.company}</p>
                   <span>
-                    {job.location} · {job.modality}
+                    {job.location} · {job.workMode}
                   </span>
                 </div>
 

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import  useSavedJobs  from '../../../context/useSavedJobs'
+import useSavedJobs from "../../../context/useSavedJobs";
 import "./JobCard.css";
 
 function formatSalary(salary) {
@@ -16,8 +16,8 @@ function formatSalary(salary) {
 }
 
 function JobCard({ job }) {
-  const { savedJobIds, toggleSavedJob } = useSavedJobs()
-  const isSaved = savedJobIds.includes(job.id)
+  const { savedJobIds, toggleSavedJob } = useSavedJobs();
+  const isSaved = savedJobIds.includes(job.id);
   return (
     <article className="job-card">
       <div className="job-card__header">
@@ -47,26 +47,26 @@ function JobCard({ job }) {
       <p className="job-card__description">{job.description}</p>
 
       <div className="job-card__actions">
-  {job.source.url && (
-    <a
-      className="job-card__link"
-      href={job.source.url}
-      target="_blank"
-      rel="noreferrer"
-    >
-      View original listing ↗
-    </a>
-  )}
+        {job.source.url && (
+          <a
+            className="job-card__link"
+            href={job.source.url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            View original listing ↗
+          </a>
+        )}
 
-  <button
-    className={`job-card__save ${isSaved ? 'job-card__save--active' : ''}`}
-    type="button"
-    aria-pressed={isSaved}
-    onClick={() => toggleSavedJob(job.id)}
-  >
-    {isSaved ? 'Remove from saved' : 'Save job'}
-  </button>
-</div>
+        <button
+          className={`job-card__save ${isSaved ? "job-card__save--active" : ""}`}
+          type="button"
+          aria-pressed={isSaved}
+          onClick={() => toggleSavedJob(job.id)}
+        >
+          {isSaved ? "Remove from saved" : "Save job"}
+        </button>
+      </div>
     </article>
   );
 }

@@ -1,10 +1,9 @@
-
-import jobs from '../data/jobs'
+import jobs from "../data/jobs";
 
 export function getJobs() {
-  return jobs
+  return jobs;
 }
 
 export function getJobById(jobId) {
-  return jobs.find((job) => job.id === jobId) || null
+  return jobs.find((job) => job.id === jobId) || null;
 }

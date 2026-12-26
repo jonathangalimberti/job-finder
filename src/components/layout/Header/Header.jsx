@@ -1,6 +1,5 @@
-
-import { Link } from 'react-router-dom'
-import './Header.css'
+import { Link } from "react-router-dom";
+import "./Header.css";
 
 function Header() {
   return (
@@ -13,7 +12,7 @@ function Header() {
         <span>My profile</span>
       </div>
     </header>
-  )
+  );
 }
 
-export default Header
+export default Header;

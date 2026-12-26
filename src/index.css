@@ -1,4 +1,3 @@
-
 :root {
   /* Colors */
   --color-primary: #3157a4;
@@ -20,8 +19,8 @@
   --color-danger: #c34c4c;
 
   /* Typography */
-  --font-primary: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, sans-serif;
+  --font-primary:
+    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
