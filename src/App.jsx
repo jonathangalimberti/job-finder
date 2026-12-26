@@ -6,6 +6,7 @@ import Jobs from './pages/Jobs/Jobs'
 import SavedJobs from './pages/SavedJobs/SavedJobs'
 import Applications from './pages/Applications/Applications'
 import './App.css'
+import JobDetails from './pages/JobDetails/JobDetails'
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
         <Route path="/jobs" element={<Jobs />} />
         <Route path="/saved-jobs" element={<SavedJobs />} />
         <Route path="/applications" element={<Applications />} />
+        <Route path="/jobs/:jobId" element={<JobDetails />} />
       </Route>
     </Routes>
   )

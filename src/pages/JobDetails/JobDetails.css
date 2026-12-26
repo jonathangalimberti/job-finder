@@ -1,0 +1,114 @@
+.job-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+  
+  .job-details__back {
+    align-self: flex-start;
+    color: var(--color-primary);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+  }
+  
+  .job-details__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+    padding: var(--spacing-xl);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .job-details__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+  }
+  
+  .job-details__header h1 {
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .job-details__company {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-lg);
+  }
+  
+  .job-details__information {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg) 0;
+    border-top: var(--border-width) solid var(--color-border);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  
+  .job-details__information p {
+    color: var(--color-text-secondary);
+  }
+  
+  .job-details__information strong {
+    color: var(--color-text);
+  }
+  
+  .job-details__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+  
+  .job-details__section p,
+  .job-details__section li {
+    color: var(--color-text-secondary);
+  }
+  
+  .job-details__section ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding-left: var(--spacing-xl);
+    margin: 0;
+  }
+  
+  .job-details__original {
+    align-self: flex-start;
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+  
+  .job-details__not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-xl);
+    background: var(--color-surface);
+    border-radius: var(--border-radius-lg);
+  }
+  
+  .job-details__not-found p {
+    color: var(--color-text-secondary);
+  }
+  
+  .job-details__not-found a {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+  
+  @media (max-width: 600px) {
+    .job-details__card {
+      padding: var(--spacing-md);
+    }
+  
+    .job-details__header {
+      flex-direction: column;
+    }
+  
+    .job-details__information {
+      grid-template-columns: 1fr;
+    }
+  }
