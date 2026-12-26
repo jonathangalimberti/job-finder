@@ -1,0 +1,82 @@
+.application-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-xl);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .application-form__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+  
+  .application-form__header p {
+    color: var(--color-text-secondary);
+  }
+  
+  .application-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+  
+  .application-form__field label {
+    font-weight: 600;
+  }
+  
+  .application-form__field input,
+  .application-form__field textarea {
+    width: 100%;
+    padding: var(--spacing-md);
+    color: var(--color-text);
+    background: var(--color-background);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--border-radius-md);
+    font: inherit;
+  }
+  
+  .application-form__field textarea {
+    resize: vertical;
+  }
+  
+  .application-form__field input:focus,
+  .application-form__field textarea:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  
+  .application-form__error {
+    color: var(--color-danger);
+    font-size: var(--font-size-sm);
+  }
+  
+  .application-form__submit {
+    align-self: flex-start;
+    padding: var(--spacing-md) var(--spacing-lg);
+    color: white;
+    background: var(--color-primary);
+    border: none;
+    border-radius: var(--border-radius-md);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .application-form__submit:hover {
+    opacity: 0.9;
+  }
+  
+  @media (max-width: 600px) {
+    .application-form {
+      padding: var(--spacing-md);
+    }
+  
+    .application-form__submit {
+      width: 100%;
+    }
+  }

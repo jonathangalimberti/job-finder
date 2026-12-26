@@ -1,0 +1,161 @@
+
+.applications {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.applications__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.application-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-xl);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.application-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+}
+
+.application-card__header h2 {
+  margin-bottom: var(--spacing-xs);
+}
+
+.application-card__company {
+  color: var(--color-text-secondary);
+}
+
+.application-card__status {
+  flex-shrink: 0;
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--border-radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.application-card__status--pending {
+  color: var(--color-warning);
+  background: #fff6e5;
+}
+
+.application-card__status--reviewed {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.application-card__status--interview {
+  color: var(--color-success);
+  background: #e8f5ee;
+}
+
+.application-card__status--rejected {
+  color: var(--color-danger);
+  background: #fceeee;
+}
+
+.application-card__information {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg) 0;
+  border-top: var(--border-width) solid var(--color-border);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.application-card__information p {
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.application-card__information strong {
+  color: var(--color-text);
+}
+
+.application-card__letter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.application-card__letter p {
+  color: var(--color-text-secondary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.application-card__link,
+.applications__empty a {
+  align-self: flex-start;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.applications__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding: var(--spacing-xl);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+}
+
+.applications__empty p {
+  color: var(--color-text-secondary);
+}
+
+.application-card__status-control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-xs);
+}
+
+.application-card__status-control label {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.application-card__status {
+  max-width: 100%;
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--border-radius-full);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.application-card__status:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .application-card {
+    padding: var(--spacing-md);
+  }
+
+  .application-card__header {
+    flex-direction: column;
+  }
+
+  .application-card__information {
+    grid-template-columns: 1fr;
+  }
+}

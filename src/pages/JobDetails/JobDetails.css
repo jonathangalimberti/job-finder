@@ -98,6 +98,38 @@
     color: var(--color-primary);
     font-weight: 600;
   }
+
+  .job-details__application {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+  
+  .job-details__application-success {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: var(--spacing-xl);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-success);
+    border-radius: var(--border-radius-lg);
+  }
+  
+  .job-details__application-success p {
+    color: var(--color-text-secondary);
+  }
+  
+  .job-details__application-success a {
+    align-self: flex-start;
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+  
+  @media (max-width: 600px) {
+    .job-details__application-success {
+      padding: var(--spacing-md);
+    }
+  }
   
   @media (max-width: 600px) {
     .job-details__card {

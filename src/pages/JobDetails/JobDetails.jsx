@@ -1,5 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { getJobById } from '../../services/jobService'
+import ApplicationForm from '../../components/applications/ApplicationForm'
+import useApplications from '../../context/useApplications'
 import './JobDetails.css'
 
 function formatSalary(salary) {
@@ -18,6 +20,8 @@ function formatSalary(salary) {
 function JobDetails() {
   const { jobId } = useParams()
   const job = getJobById(jobId)
+  const { hasApplied, submitApplication } = useApplications()
+const alreadyApplied = job ? hasApplied(jobId) : false
 
   if (!job) {
     return (
@@ -83,6 +87,23 @@ function JobDetails() {
           </a>
         )}
       </article>
+      <div className="job-details__application">
+  {alreadyApplied ? (
+    <div className="job-details__application-success" role="status">
+      <h2>Application submitted</h2>
+      <p>
+        You have already applied for this position.
+        You can track your application status in My Applications.
+      </p>
+      <Link to="/applications">View my applications</Link>
+    </div>
+  ) : (
+    <ApplicationForm
+      jobId={jobId}
+      onSubmitApplication={submitApplication}
+    />
+  )}
+</div>
     </section>
   )
 }
