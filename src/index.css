@@ -10,7 +10,6 @@
 
   --color-text: #252d3a;
   --color-text-secondary: #687386;
-  --color-text-muted: #929bab;
 
   --color-border: #e1e6ed;
 
@@ -25,7 +24,6 @@
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
-  --font-size-md: 1.125rem;
   --font-size-lg: 1.25rem;
   --font-size-xl: 1.5rem;
   --font-size-2xl: 2rem;
@@ -48,7 +46,6 @@
   /* Shadows */
   --shadow-sm: 0 1px 3px rgba(25, 35, 50, 0.06);
   --shadow-md: 0 4px 12px rgba(25, 35, 50, 0.08);
-  --shadow-lg: 0 8px 24px rgba(25, 35, 50, 0.1);
 
   /* Layout */
   --container-width: 1440px;
