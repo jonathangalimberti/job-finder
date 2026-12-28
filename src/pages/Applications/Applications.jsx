@@ -1,7 +1,8 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { getJobById } from "../../services/jobService";
 import useApplications from "../../context/useApplications";
-import { APPLICATION_STATUSES } from "../../services/applicationService";
+import { APPLICATION_STATUSES } from "../../constants/applicationConstants";
 import "./Applications.css";
 
 const STATUS_LABELS = {
@@ -20,6 +21,20 @@ function formatDate(date) {
 
 function Applications() {
   const { applications, updateApplicationStatus } = useApplications();
+
+  const [statusFeedback, setStatusFeedback] = useState(null);
+
+  function handleStatusChange(applicationId, newStatus) {
+    const wasUpdated = updateApplicationStatus(applicationId, newStatus);
+
+    setStatusFeedback({
+      applicationId,
+      success: wasUpdated,
+      message: wasUpdated
+        ? "Application status updated."
+        : "Unable to save the application status. Please try again.",
+    });
+  }
 
   const sortedApplications = [...applications].sort(
     (a, b) => new Date(b.submittedAt) - new Date(a.submittedAt),
@@ -75,12 +90,21 @@ function Applications() {
                     className={`application-card__status application-card__status--${application.status}`}
                     value={application.status}
                     onChange={(event) =>
-                      updateApplicationStatus(
-                        application.id,
-                        event.target.value,
-                      )
+                      handleStatusChange(application.id, event.target.value)
                     }
                   >
+                    {statusFeedback?.applicationId === application.id && (
+                      <p
+                        className={`application-card__status-feedback ${
+                          statusFeedback.success
+                            ? "application-card__status-feedback--success"
+                            : "application-card__status-feedback--error"
+                        }`}
+                        role={statusFeedback.success ? "status" : "alert"}
+                      >
+                        {statusFeedback.message}
+                      </p>
+                    )}
                     {APPLICATION_STATUSES.map((status) => (
                       <option key={status} value={status}>
                         {STATUS_LABELS[status]}

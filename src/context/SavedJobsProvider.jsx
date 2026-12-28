@@ -1,49 +1,31 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
 import SavedJobsContext from "./SavedJobsContext";
+import useAuth from "./useAuth";
 
-const STORAGE_KEY = "job-finder-saved-jobs";
-
-function getInitialSavedJobs() {
-  try {
-    const storedJobs = localStorage.getItem(STORAGE_KEY);
-
-    if (!storedJobs) return [];
-
-    const parsedJobs = JSON.parse(storedJobs);
-
-    return Array.isArray(parsedJobs)
-      ? parsedJobs.filter((id) => typeof id === "string")
-      : [];
-  } catch {
-    return [];
-  }
-}
+const EMPTY_SAVED_JOBS = [];
 
 function SavedJobsProvider({ children }) {
-  const [savedJobIds, setSavedJobIds] = useState(getInitialSavedJobs);
+  const { currentUser, updateUserData } = useAuth();
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedJobIds));
-    } catch {
-      // Persistence may be unavailable in the browser.
-    }
-  }, [savedJobIds]);
+  const savedJobIds = currentUser?.savedJobs || EMPTY_SAVED_JOBS;
 
-  function toggleSavedJob(jobId) {
-    setSavedJobIds((currentIds) =>
-      currentIds.includes(jobId)
-        ? currentIds.filter((id) => id !== jobId)
-        : [...currentIds, jobId],
-    );
-  }
+  const toggleSavedJob = useCallback(
+    (jobId) => {
+      const updatedIds = savedJobIds.includes(jobId)
+        ? savedJobIds.filter((id) => id !== jobId)
+        : [...savedJobIds, jobId];
+
+      updateUserData({ savedJobs: updatedIds });
+    },
+    [savedJobIds, updateUserData],
+  );
 
   const value = useMemo(
     () => ({
       savedJobIds,
       toggleSavedJob,
     }),
-    [savedJobIds],
+    [savedJobIds, toggleSavedJob],
   );
 
   return (

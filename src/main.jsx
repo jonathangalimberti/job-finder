@@ -5,15 +5,18 @@ import "./index.css";
 import App from "./App.jsx";
 import SavedJobsProvider from "./context/SavedJobsProvider";
 import ApplicationsProvider from "./context/ApplicationsProvider";
+import AuthProvider from "./context/AuthProvider";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      <SavedJobsProvider>
-        <ApplicationsProvider>
-          <App />
-        </ApplicationsProvider>
-      </SavedJobsProvider>
+      <AuthProvider>
+        <SavedJobsProvider>
+          <ApplicationsProvider>
+            <App />
+          </ApplicationsProvider>
+        </SavedJobsProvider>
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
 );

@@ -145,6 +145,19 @@
   outline-offset: 3px;
 }
 
+.application-card__status-feedback {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.application-card__status-feedback--success {
+  color: #176b46;
+}
+
+.application-card__status-feedback--error {
+  color: #a52f2f;
+}
+
 @media (max-width: 600px) {
   .application-card {
     padding: var(--spacing-md);

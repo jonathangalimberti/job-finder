@@ -1,12 +1,21 @@
 import { useState } from "react";
 import "./ApplicationForm.css";
+import useAuth from "../../context/useAuth";
 
 function ApplicationForm({ jobId, onSubmitApplication }) {
-  const [formData, setFormData] = useState({
-    applicantName: "",
-    email: "",
+  const { currentUser } = useAuth();
+
+  const [formData, setFormData] = useState(() => ({
+    applicantName: [
+      currentUser?.profile?.firstName,
+      currentUser?.profile?.lastName,
+    ]
+      .filter(Boolean)
+      .join(" "),
+    email: currentUser?.profile?.email ?? "",
     coverLetter: "",
-  });
+  }));
+
   const [resume, setResume] = useState(null);
   const [error, setError] = useState("");
 
@@ -19,34 +28,45 @@ function ApplicationForm({ jobId, onSubmitApplication }) {
     }));
   }
 
-  
-function handleSubmit(event) {
-  event.preventDefault()
-  setError('')
+  function handleSubmit(event) {
+    event.preventDefault();
+    setError("");
 
-  if (!resume) {
-    setError('Please attach your resume.')
-    return
+    if (
+      !formData.applicantName.trim() ||
+      !formData.email.trim() ||
+      !formData.coverLetter.trim()
+    ) {
+      setError("Please complete all fields correctly.");
+      return;
+    }
+
+    if (!resume) {
+      setError("Please attach your resume.");
+      return;
+    }
+
+    const allowedExtensions = /\.(pdf|doc|docx)$/i;
+
+    if (!allowedExtensions.test(resume.name)) {
+      setError("Please attach a PDF, DOC, or DOCX file.");
+      return;
+    }
+
+    const result = onSubmitApplication({
+      jobId,
+      ...formData,
+      resumeName: resume.name,
+    });
+
+    if (!result.success) {
+      if (result.reason === "duplicate") {
+        setError("You have already applied for this position.");
+      } else {
+        setError("Unable to save your application. Please try again.");
+      }
+    }
   }
-
-  const allowedExtensions = /\.(pdf|doc|docx)$/i
-
-  if (!allowedExtensions.test(resume.name)) {
-    setError('Please attach a PDF, DOC, or DOCX file.')
-    return
-  }
-
-  const wasSubmitted = onSubmitApplication({
-    jobId,
-    ...formData,
-    resumeName: resume.name,
-  })
-
-  if (!wasSubmitted) {
-    setError('You have already applied for this position.')
-  }
-}
-
 
   return (
     <form className="application-form" onSubmit={handleSubmit}>
@@ -61,6 +81,7 @@ function handleSubmit(event) {
           id="applicantName"
           name="applicantName"
           type="text"
+          autoComplete="name"
           value={formData.applicantName}
           onChange={handleChange}
           required
@@ -73,6 +94,7 @@ function handleSubmit(event) {
           id="email"
           name="email"
           type="email"
+          autoComplete="email"
           value={formData.email}
           onChange={handleChange}
           required
@@ -93,6 +115,10 @@ function handleSubmit(event) {
 
       <div className="application-form__field">
         <label htmlFor="resume">Resume (PDF, DOC or DOCX)</label>
+        <p>
+          Complete the form below to submit your application. Your resume file
+          is not uploaded; only its filename is saved.
+        </p>
         <input
           id="resume"
           name="resume"
