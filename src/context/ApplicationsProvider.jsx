@@ -11,9 +11,15 @@ function ApplicationsProvider({ children }) {
 
   const submitApplication = useCallback(
     (applicationData) => {
+      if (!currentUser) {
+        return { success: false, reason: "unauthenticated" };
+      }
+
+      if (!applicationData?.jobId) {
+        return { success: false, reason: "invalid" };
+      }
+
       if (
-        !currentUser ||
-        !applicationData?.jobId ||
         applications.some(
           (application) => application.jobId === applicationData.jobId,
         )

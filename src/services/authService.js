@@ -1,3 +1,4 @@
+import { APPLICATION_STATUSES } from "../constants/applicationConstants.js";
 const USERS_STORAGE_KEY = "job-finder-users";
 const SESSION_STORAGE_KEY = "job-finder-session";
 
@@ -5,6 +6,43 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function normalizeEmail(email) {
   return typeof email === "string" ? email.trim().toLowerCase() : "";
+}
+
+function isValidSavedJobs(savedJobs) {
+  return (
+    Array.isArray(savedJobs) &&
+    savedJobs.every((jobId) => typeof jobId === "string" && jobId.trim() !== "")
+  );
+}
+
+function isValidApplications(applications) {
+  return (
+    Array.isArray(applications) &&
+    applications.every((application) => {
+      if (!application || typeof application !== "object") {
+        return false;
+      }
+
+      const requiredStrings = [
+        application.id,
+        application.jobId,
+        application.applicantName,
+        application.email,
+        application.coverLetter,
+        application.resumeName,
+      ];
+
+      return (
+        requiredStrings.every(
+          (value) => typeof value === "string" && value.trim() !== "",
+        ) &&
+        EMAIL_REGEX.test(application.email.trim()) &&
+        typeof application.submittedAt === "string" &&
+        !Number.isNaN(Date.parse(application.submittedAt)) &&
+        APPLICATION_STATUSES.includes(application.status)
+      );
+    })
+  );
 }
 
 function isValidUser(user, email) {
@@ -24,8 +62,8 @@ function isValidUser(user, email) {
     typeof profile.lastName === "string" &&
     Boolean(profile.lastName.trim()) &&
     normalizeEmail(profile.email) === email &&
-    Array.isArray(user.savedJobs) &&
-    Array.isArray(user.applications)
+    isValidSavedJobs(user.savedJobs) &&
+    isValidApplications(user.applications)
   );
 }
 
@@ -126,6 +164,9 @@ function loginUser(email) {
   if (!user) {
     return { success: false, message: "Account not found." };
   }
+  if (!isValidUser(user, normalizedEmail)) {
+    return { success: false, message: "Stored account data is invalid." };
+  }
 
   try {
     localStorage.setItem(SESSION_STORAGE_KEY, normalizedEmail);
@@ -183,17 +224,38 @@ function updateUserData(email, updates) {
     return { success: false, message: "Account not found." };
   }
 
-  const allowedFields = ["savedJobs", "applications"];
+  if (!isValidUser(existingUser, normalizedEmail)) {
+    return { success: false, message: "Stored account data is invalid." };
+  }
 
-  const validUpdates = Object.fromEntries(
-    Object.entries(updates).filter(
-      ([key, value]) => allowedFields.includes(key) && Array.isArray(value),
-    ),
-  );
+  if (
+    !updates ||
+    typeof updates !== "object" ||
+    Array.isArray(updates) ||
+    Object.keys(updates).length === 0
+  ) {
+    return { success: false, message: "Invalid user data." };
+  }
+
+  const isValidUpdate = Object.entries(updates).every(([key, value]) => {
+    if (key === "savedJobs") {
+      return isValidSavedJobs(value);
+    }
+
+    if (key === "applications") {
+      return isValidApplications(value);
+    }
+
+    return false;
+  });
+
+  if (!isValidUpdate) {
+    return { success: false, message: "Invalid user data." };
+  }
 
   const updatedUser = {
     ...existingUser,
-    ...validUpdates,
+    ...updates,
   };
 
   const updatedUsers = {

@@ -60,10 +60,21 @@ function ApplicationForm({ jobId, onSubmitApplication }) {
     });
 
     if (!result.success) {
-      if (result.reason === "duplicate") {
-        setError("You have already applied for this position.");
-      } else {
-        setError("Unable to save your application. Please try again.");
+      switch (result.reason) {
+        case "duplicate":
+          setError("You have already applied for this position.");
+          break;
+
+        case "unauthenticated":
+          setError("Please sign in to submit your application.");
+          break;
+
+        case "invalid":
+          setError("Invalid application data. Please try again.");
+          break;
+
+        default:
+          setError("Unable to save your application. Please try again.");
       }
     }
   }

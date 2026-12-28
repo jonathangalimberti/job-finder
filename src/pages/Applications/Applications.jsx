@@ -93,24 +93,24 @@ function Applications() {
                       handleStatusChange(application.id, event.target.value)
                     }
                   >
-                    {statusFeedback?.applicationId === application.id && (
-                      <p
-                        className={`application-card__status-feedback ${
-                          statusFeedback.success
-                            ? "application-card__status-feedback--success"
-                            : "application-card__status-feedback--error"
-                        }`}
-                        role={statusFeedback.success ? "status" : "alert"}
-                      >
-                        {statusFeedback.message}
-                      </p>
-                    )}
                     {APPLICATION_STATUSES.map((status) => (
                       <option key={status} value={status}>
                         {STATUS_LABELS[status]}
                       </option>
                     ))}
                   </select>
+                  {statusFeedback?.applicationId === application.id && (
+                    <p
+                      className={`application-card__status-feedback ${
+                        statusFeedback.success
+                          ? "application-card__status-feedback--success"
+                          : "application-card__status-feedback--error"
+                      }`}
+                      role={statusFeedback.success ? "status" : "alert"}
+                    >
+                      {statusFeedback.message}
+                    </p>
+                  )}
                 </div>
               </header>
 
