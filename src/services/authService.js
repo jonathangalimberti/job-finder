@@ -119,9 +119,20 @@ function getCurrentUser() {
 
 function createUser(profile) {
   const email = normalizeEmail(profile?.email);
+  const firstName =
+    typeof profile?.firstName === "string" ? profile.firstName.trim() : "";
+  const lastName =
+    typeof profile?.lastName === "string" ? profile.lastName.trim() : "";
 
   if (!email || !EMAIL_REGEX.test(email)) {
     return { success: false, message: "Invalid email address." };
+  }
+
+  if (!firstName || !lastName) {
+    return {
+      success: false,
+      message: "First name and last name are required.",
+    };
   }
 
   const users = getUsers();
@@ -133,6 +144,8 @@ function createUser(profile) {
   const newUser = {
     profile: {
       ...profile,
+      firstName,
+      lastName,
       email,
     },
     savedJobs: [],

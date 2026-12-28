@@ -31,9 +31,11 @@ function App() {
           <Route path="/applications" element={<Applications />} />
           <Route path="/jobs/:jobId" element={<JobDetails />} />
           <Route path="/profile" element={<Profile />} />
-          <Route path="*" element={<NotFound />} />
         </Route>
       </Route>
+
+      {/* Keep unknown URLs available to both authenticated and public users. */}
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }
