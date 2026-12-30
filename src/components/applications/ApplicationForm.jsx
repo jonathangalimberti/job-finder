@@ -127,8 +127,7 @@ function ApplicationForm({ jobId, onSubmitApplication }) {
       <div className="application-form__field">
         <label htmlFor="resume">Resume (PDF, DOC or DOCX)</label>
         <p>
-          Complete the form below to submit your application. Your resume file
-          is not uploaded; only its filename is saved.
+          Your resume is not uploaded; only its filename is saved.
         </p>
         <input
           id="resume"

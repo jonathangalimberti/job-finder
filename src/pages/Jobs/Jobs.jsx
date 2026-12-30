@@ -1,6 +1,7 @@
 import { useState } from "react";
 import JobCard from "../../components/jobs/JobCard/JobCard";
 import { getJobs } from "../../services/jobService";
+import { sortJobs } from "../../utils/jobSorting";
 import "./Jobs.css";
 
 function Jobs() {
@@ -10,6 +11,7 @@ function Jobs() {
   const [workMode, setWorkMode] = useState("all");
   const [experienceLevel, setExperienceLevel] = useState("all");
   const [onlyWithSalary, setOnlyWithSalary] = useState(false);
+  const [sortOrder, setSortOrder] = useState("recent");
 
   const filteredJobs = jobs.filter((job) => {
     const search = searchTerm.toLowerCase();
@@ -30,6 +32,7 @@ function Jobs() {
       matchesSearch && matchesWorkMode && matchesExperience && matchesSalary
     );
   });
+  const displayedJobs = sortJobs(filteredJobs, sortOrder);
 
   function clearFilters() {
     setSearchTerm("");
@@ -72,6 +75,20 @@ function Jobs() {
         </div>
 
         <div className="jobs-filters__group">
+          <label htmlFor="job-sort">Sort by</label>
+          <select
+            id="job-sort"
+            value={sortOrder}
+            onChange={(event) => setSortOrder(event.target.value)}
+          >
+            <option value="recent">Most recent</option>
+            <option value="oldest">Oldest</option>
+            <option value="title">Title: A–Z</option>
+            <option value="salary">Highest salary</option>
+          </select>
+        </div>
+
+        <div className="jobs-filters__group">
           <label htmlFor="experience-level">Experience</label>
           <select
             id="experience-level"
@@ -106,13 +123,13 @@ function Jobs() {
 
       <div className="jobs-results">
         <p className="jobs-results__count">
-          {filteredJobs.length} {filteredJobs.length === 1 ? "job" : "jobs"}{" "}
+          {displayedJobs.length} {displayedJobs.length === 1 ? "job" : "jobs"}{" "}
           found
         </p>
 
-        {filteredJobs.length > 0 ? (
+        {displayedJobs.length > 0 ? (
           <div className="jobs-list">
-            {filteredJobs.map((job) => (
+            {displayedJobs.map((job) => (
               <JobCard key={job.id} job={job} />
             ))}
           </div>

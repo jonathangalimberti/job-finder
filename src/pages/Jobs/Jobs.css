@@ -6,7 +6,7 @@
 
 .jobs-filters {
   display: grid;
-  grid-template-columns: minmax(200px, 2fr) repeat(2, minmax(140px, 1fr));
+  grid-template-columns: minmax(200px, 2fr) repeat(3, minmax(140px, 1fr));
   align-items: end;
   gap: var(--spacing-md);
   padding: var(--spacing-lg);
